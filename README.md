@@ -1,57 +1,73 @@
-# Project title — Frontend
+# FixMyUG - Frontend
 
-> DCIT 323 group project · Group **G__** · replace everything in _italics_ and delete these quoted notes when you're done.
+DCIT 323 group project. Group **G51** Prime Dev.
 
-_One or two sentences: what your app does and who it's for._
+The web interface for FixMyUG, a campus facility reporting app for the University of Ghana. Students can report broken things on campus and track when they get fixed.
 
-**Live site:** _https://…_
-**Backend repo:** _link to your group's backend repo_
-**Backend API (live):** _https://…_
+**Live site:** https://fixmyug.vercel.app
+**Backend repo:** https://github.com/DCIT323-MULTIMEDIA-AND-WEB-DESIGN-26-27/dcit323-project-g51-backend
+**Backend API (live):** https://fixmyug-api.onrender.com/api
 
 ## Team
 
 | Name | Student ID | What I worked on |
 | ---- | ---------- | ---------------- |
-| _Name_ | _ID_ | _e.g. auth pages, dashboard_ |
-| _Name_ | _ID_ | |
-| _Name_ | _ID_ | |
+| Dennis Abinga | 22393937 | Auth pages, reports list, new report form, routing |
+| Winner Dadzie | | Report detail page, comments UI |
+| Michael | | Dashboard, status/priority badges |
+| Arimeyaw | | Navbar, mobile responsive layout |
+| McCarthy | | Home landing page, protected routes |
 
 ## Tech stack
 
-_e.g. React + TypeScript (Vite), Tailwind CSS, React Router. List what you actually use._
+React 19 with TypeScript (Vite). Tailwind CSS v4 for styling. React Router for navigation. Axios for API calls. Lucide React for icons. React Hot Toast for notifications.
 
 ## Getting started
 
-> These steps are marked. Test them on a fresh clone before the deadline.
-
 ```bash
 git clone <this repo>
-cd <this repo>
+cd dcit323-project-g51-frontend
 npm install
-cp .env.example .env   # then fill in the values below
+cp .env.example .env   # then fill in the value below
 npm run dev
 ```
 
-## Environment variables
+The app starts on http://localhost:5173. Make sure the backend is running too.
 
-> Keep secrets out of the repo: commit a `.env.example` with the names only, never your real `.env`.
+## Environment variables
 
 | Variable | What it's for | Example |
 | -------- | ------------- | ------- |
-| _`VITE_API_URL`_ | _URL of the backend API_ | _`http://localhost:5000`_ |
+| VITE_API_URL | URL of the backend API | http://localhost:5000/api |
 
 ## Features
 
-- _Sign up / log in_
-- _…_
+- Sign up and log in with email and password
+- Submit reports for broken facilities (pick category, building, room, priority)
+- Browse all reports with search, filters by status/category, and pagination
+- View report details with location info and comment thread
+- Add comments on reports
+- Admin dashboard with stats (total, pending, in-progress, resolved)
+- Admin can change report status and assign to maintenance staff
+- Responsive design that works on phone, tablet and desktop
 
 ## Screenshots
 
-_Add a few screenshots of the main pages, on desktop and on a phone._
+Landing page:
+![Home](screenshots/home.png)
+
+Reports list:
+![Reports](screenshots/reports.png)
+
+New report form:
+![New Report](screenshots/new-report.png)
+
+Report detail:
+![Detail](screenshots/detail.png)
 
 ## Deployment
 
-_Where it's hosted and how to deploy it (e.g. Vercel, Netlify), including the environment variables set there._
+Hosted on Vercel (free tier). The only environment variable is VITE_API_URL pointing to the Render backend. Pushes to main auto-deploy.
 
 ---
 
@@ -65,7 +81,7 @@ _Where it's hosted and how to deploy it (e.g. Vercel, Netlify), including the en
 
 **Use branches and pull requests. Don't push straight to `main`.**
 
-1. Create a branch named `feat/<feature>-<your-name>`, e.g. `feat/login-page-ama`.
+1. Create a branch named `feat/<feature>-<your-name>`, e.g. `feat/auth-pages-kofi`.
 2. Commit your work on it and push.
 3. Open a pull request into `main` that says what you did.
 4. A **team-mate** reviews it and merges it. Don't merge your own pull requests.
