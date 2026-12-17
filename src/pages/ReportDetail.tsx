@@ -56,6 +56,16 @@ export default function ReportDetail() {
     }
   }
 
+  async function handleDeleteComment(commentId: string) {
+    try {
+      await api.delete(`/comments/${id}/${commentId}`)
+      setComments(comments.filter((c) => c._id !== commentId))
+      toast.success("Comment deleted")
+    } catch {
+      toast.error("Failed to delete comment")
+    }
+  }
+
   async function handleDelete() {
     if (!confirm("Are you sure you want to delete this report?")) return
     try {
@@ -207,6 +217,15 @@ export default function ReportDetail() {
                   </div>
                   <p className="text-sm text-gray-600 m-0">{comment.text}</p>
                 </div>
+                {(user?.id === comment.author._id || user?.role === "admin") && (
+                  <button
+                    onClick={() => handleDeleteComment(comment._id)}
+                    className="p-1 text-gray-300 hover:text-red-500 bg-transparent border-0 cursor-pointer shrink-0"
+                    title="Delete comment"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             ))}
           </div>
