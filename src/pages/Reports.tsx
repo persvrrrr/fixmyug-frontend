@@ -8,13 +8,14 @@ import ReportCard from "../components/ReportCard"
 export default function Reports() {
   const [reports, setReports] = useState<Report[]>([])
   const [categories, setCategories] = useState<Category[]>([])
-  const [_buildings, setBuildings] = useState<Building[]>([])
+  const [buildings, setBuildings] = useState<Building[]>([])
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [search, setSearch] = useState("")
   const [statusFilter, setStatusFilter] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("")
+  const [buildingFilter, setBuildingFilter] = useState("")
   const [showFilters, setShowFilters] = useState(false)
 
   useEffect(() => {
@@ -32,13 +33,14 @@ export default function Reports() {
     const params: Record<string, string | number> = { page, limit: 12 }
     if (statusFilter) params.status = statusFilter
     if (categoryFilter) params.category = categoryFilter
+    if (buildingFilter) params.building = buildingFilter
 
     api.get("/reports", { params }).then((res) => {
       setReports(res.data.reports)
       setTotalPages(res.data.pages)
       setLoading(false)
     })
-  }, [page, statusFilter, categoryFilter])
+  }, [page, statusFilter, categoryFilter, buildingFilter])
 
   const filtered = search
     ? reports.filter(
@@ -111,9 +113,20 @@ export default function Reports() {
             ))}
           </select>
 
-          {(statusFilter || categoryFilter) && (
+          <select
+            value={buildingFilter}
+            onChange={(e) => { setBuildingFilter(e.target.value); setPage(1) }}
+            className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-primary-500 outline-none"
+          >
+            <option value="">All buildings</option>
+            {buildings.map((b) => (
+              <option key={b._id} value={b._id}>{b.name}</option>
+            ))}
+          </select>
+
+          {(statusFilter || categoryFilter || buildingFilter) && (
             <button
-              onClick={() => { setStatusFilter(""); setCategoryFilter(""); setPage(1) }}
+              onClick={() => { setStatusFilter(""); setCategoryFilter(""); setBuildingFilter(""); setPage(1) }}
               className="px-3 py-2 text-sm text-gray-500 hover:text-gray-700 cursor-pointer border-0 bg-transparent"
             >
               Clear filters
