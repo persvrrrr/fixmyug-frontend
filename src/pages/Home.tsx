@@ -100,7 +100,7 @@ export default function Home() {
       <footer className="border-t border-gray-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <p className="text-center text-xs text-gray-400 m-0">
-            DCIT323 Semester Project - Group G51 Prime Dev - University of Ghana
+            &copy; {new Date().getFullYear()} FixMyUG - DCIT323 Semester Project - Group G51 Prime Dev - University of Ghana
           </p>
         </div>
       </footer>
