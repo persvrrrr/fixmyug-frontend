@@ -151,8 +151,9 @@ export default function Reports() {
       )}
 
       {loading ? (
-        <div className="flex justify-center py-20">
+        <div className="flex flex-col items-center justify-center py-20 gap-3">
           <div className="w-8 h-8 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+          <p className="text-gray-400 text-sm m-0">Loading reports...</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-20">
