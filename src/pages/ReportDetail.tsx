@@ -29,11 +29,16 @@ export default function ReportDetail() {
   async function handleComment(e: React.FormEvent) {
     e.preventDefault()
     if (!newComment.trim()) return
+    if (newComment.length > 1000) {
+      toast.error("Comment must be under 1000 characters")
+      return
+    }
     setSubmitting(true)
     try {
       const res = await api.post(`/comments/${id}`, { text: newComment })
       setComments([...comments, res.data])
       setNewComment("")
+      toast.success("Comment added")
     } catch {
       toast.error("Failed to add comment")
     } finally {
@@ -48,6 +53,16 @@ export default function ReportDetail() {
       toast.success(`Status updated to ${status}`)
     } catch {
       toast.error("Failed to update status")
+    }
+  }
+
+  async function handleDeleteComment(commentId: string) {
+    try {
+      await api.delete(`/comments/${id}/${commentId}`)
+      setComments(comments.filter((c) => c._id !== commentId))
+      toast.success("Comment deleted")
+    } catch {
+      toast.error("Failed to delete comment")
     }
   }
 
@@ -168,6 +183,14 @@ export default function ReportDetail() {
             </p>
           </div>
         )}
+
+        {report.resolvedAt && (
+          <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-100">
+            <p className="text-sm text-green-700 m-0">
+              Resolved on {new Date(report.resolvedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8">
@@ -194,19 +217,36 @@ export default function ReportDetail() {
                   </div>
                   <p className="text-sm text-gray-600 m-0">{comment.text}</p>
                 </div>
+                {(user?.id === comment.author._id || user?.role === "admin") && (
+                  <button
+                    onClick={() => handleDeleteComment(comment._id)}
+                    className="p-1 text-gray-300 hover:text-red-500 bg-transparent border-0 cursor-pointer shrink-0"
+                    title="Delete comment"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             ))}
           </div>
         )}
 
         <form onSubmit={handleComment} className="flex gap-2">
-          <input
-            type="text"
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Add a comment..."
-            className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
-          />
+          <div className="flex-1 relative">
+            <input
+              type="text"
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              placeholder="Add a comment..."
+              maxLength={1000}
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
+            />
+            {newComment.length > 0 && (
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">
+                {newComment.length}/1000
+              </span>
+            )}
+          </div>
           <button
             type="submit"
             disabled={submitting || !newComment.trim()}
