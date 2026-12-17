@@ -10,6 +10,7 @@ import Reports from "./pages/Reports"
 import NewReport from "./pages/NewReport"
 import ReportDetail from "./pages/ReportDetail"
 import Dashboard from "./pages/Dashboard"
+import NotFound from "./pages/NotFound"
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
               path="/dashboard"
               element={<ProtectedRoute roles={["admin"]}><Dashboard /></ProtectedRoute>}
             />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </AuthProvider>
