@@ -8,7 +8,7 @@ import ReportCard from "../components/ReportCard"
 export default function Reports() {
   const [reports, setReports] = useState<Report[]>([])
   const [categories, setCategories] = useState<Category[]>([])
-  const [buildings, setBuildings] = useState<Building[]>([])
+  const [_buildings, setBuildings] = useState<Building[]>([])
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
