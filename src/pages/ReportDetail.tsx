@@ -29,11 +29,16 @@ export default function ReportDetail() {
   async function handleComment(e: React.FormEvent) {
     e.preventDefault()
     if (!newComment.trim()) return
+    if (newComment.length > 1000) {
+      toast.error("Comment must be under 1000 characters")
+      return
+    }
     setSubmitting(true)
     try {
       const res = await api.post(`/comments/${id}`, { text: newComment })
       setComments([...comments, res.data])
       setNewComment("")
+      toast.success("Comment added")
     } catch {
       toast.error("Failed to add comment")
     } finally {
