@@ -173,6 +173,14 @@ export default function ReportDetail() {
             </p>
           </div>
         )}
+
+        {report.resolvedAt && (
+          <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-100">
+            <p className="text-sm text-green-700 m-0">
+              Resolved on {new Date(report.resolvedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8">
