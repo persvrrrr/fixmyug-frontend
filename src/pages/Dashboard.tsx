@@ -60,7 +60,10 @@ export default function Dashboard() {
       </div>
 
       <div>
-        <h2 className="text-lg font-semibold text-gray-900 mb-4 m-0">Recent Reports</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-gray-900 m-0">Recent Reports</h2>
+          <span className="text-xs text-gray-400">Last 6 reports</span>
+        </div>
         {recent.length === 0 ? (
           <p className="text-gray-400 text-center py-10 m-0">No reports yet</p>
         ) : (
