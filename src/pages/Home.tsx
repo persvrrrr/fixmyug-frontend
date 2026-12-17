@@ -84,8 +84,11 @@ export default function Home() {
         <div className="grid sm:grid-cols-3 gap-8">
           {features.map((f, i) => (
             <div key={i} className="text-center">
-              <div className="w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-4">
+              <div className="relative w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-4">
                 <f.icon className="w-6 h-6" />
+                <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-primary-600 text-white text-xs font-bold flex items-center justify-center">
+                  {i + 1}
+                </span>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2 m-0">{f.title}</h3>
               <p className="text-gray-500 text-sm m-0">{f.desc}</p>
@@ -97,7 +100,7 @@ export default function Home() {
       <footer className="border-t border-gray-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <p className="text-center text-xs text-gray-400 m-0">
-            DCIT323 Semester Project - Group G51 Prime Dev - University of Ghana
+            &copy; {new Date().getFullYear()} FixMyUG - DCIT323 Semester Project - Group G51 Prime Dev - University of Ghana
           </p>
         </div>
       </footer>
