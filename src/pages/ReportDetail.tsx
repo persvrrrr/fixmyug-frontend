@@ -71,7 +71,17 @@ export default function ReportDetail() {
   }
 
   if (!report) {
-    return <div className="text-center py-20 text-gray-500">Report not found</div>
+    return (
+      <div className="text-center py-20">
+        <p className="text-gray-400 text-lg m-0">Report not found</p>
+        <button
+          onClick={() => navigate("/reports")}
+          className="mt-4 px-4 py-2 bg-primary-600 text-white rounded-lg text-sm cursor-pointer border-0 hover:bg-primary-700"
+        >
+          Back to reports
+        </button>
+      </div>
+    )
   }
 
   const isOwner = user?.id === report.reporter._id
@@ -146,7 +156,7 @@ export default function ReportDetail() {
             <p className="text-xs text-gray-400 mb-1 m-0">Reported</p>
             <p className="text-sm text-gray-700 font-medium flex items-center gap-1 m-0">
               <Clock className="w-3.5 h-3.5" />
-              {new Date(report.createdAt).toLocaleDateString()}
+              {new Date(report.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
             </p>
           </div>
         </div>
@@ -179,7 +189,7 @@ export default function ReportDetail() {
                     <span className="text-sm font-medium text-gray-900">{comment.author.name}</span>
                     <span className="text-xs text-gray-400 capitalize">{comment.author.role}</span>
                     <span className="text-xs text-gray-400">
-                      {new Date(comment.createdAt).toLocaleDateString()}
+                      {new Date(comment.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                     </span>
                   </div>
                   <p className="text-sm text-gray-600 m-0">{comment.text}</p>

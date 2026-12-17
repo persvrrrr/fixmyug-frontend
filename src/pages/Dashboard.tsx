@@ -29,10 +29,10 @@ export default function Dashboard() {
   }
 
   const cards = [
-    { label: "Total Reports", value: stats.total, icon: FileText, color: "text-gray-700", bg: "bg-gray-50" },
-    { label: "Pending", value: stats.pending, icon: AlertTriangle, color: "text-amber-700", bg: "bg-amber-50" },
-    { label: "In Progress", value: stats.inProgress, icon: Clock, color: "text-blue-700", bg: "bg-blue-50" },
-    { label: "Resolved", value: stats.resolved, icon: CheckCircle, color: "text-green-700", bg: "bg-green-50" },
+    { label: "Total Reports", value: stats.total, icon: FileText, color: "text-gray-700", bg: "bg-gray-50", pct: 100 },
+    { label: "Pending", value: stats.pending, icon: AlertTriangle, color: "text-amber-700", bg: "bg-amber-50", pct: stats.total ? Math.round((stats.pending / stats.total) * 100) : 0 },
+    { label: "In Progress", value: stats.inProgress, icon: Clock, color: "text-blue-700", bg: "bg-blue-50", pct: stats.total ? Math.round((stats.inProgress / stats.total) * 100) : 0 },
+    { label: "Resolved", value: stats.resolved, icon: CheckCircle, color: "text-green-700", bg: "bg-green-50", pct: stats.total ? Math.round((stats.resolved / stats.total) * 100) : 0 },
   ]
 
   return (
@@ -52,12 +52,18 @@ export default function Dashboard() {
               </div>
             </div>
             <p className="text-3xl font-bold text-gray-900 m-0">{card.value}</p>
+            {card.label !== "Total Reports" && (
+              <p className="text-xs text-gray-400 mt-1 m-0">{card.pct}% of total</p>
+            )}
           </div>
         ))}
       </div>
 
       <div>
-        <h2 className="text-lg font-semibold text-gray-900 mb-4 m-0">Recent Reports</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-gray-900 m-0">Recent Reports</h2>
+          <span className="text-xs text-gray-400">Last 6 reports</span>
+        </div>
         {recent.length === 0 ? (
           <p className="text-gray-400 text-center py-10 m-0">No reports yet</p>
         ) : (
