@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useNavigate, useLocation } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
 import { Wrench, LogOut, Menu, X, LayoutDashboard, PlusCircle } from "lucide-react"
 import { useState } from "react"
@@ -6,7 +6,12 @@ import { useState } from "react"
 export default function Navbar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [open, setOpen] = useState(false)
+
+  function isActive(path: string) {
+    return location.pathname === path || location.pathname.startsWith(path + "/")
+  }
 
   function handleLogout() {
     logout()
@@ -29,13 +34,13 @@ export default function Navbar() {
               <>
                 <Link
                   to="/reports"
-                  className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 no-underline"
+                  className={`px-3 py-2 rounded-lg text-sm font-medium no-underline ${isActive("/reports") ? "text-primary-700 bg-primary-50" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"}`}
                 >
                   Reports
                 </Link>
                 <Link
                   to="/reports/new"
-                  className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 no-underline flex items-center gap-1"
+                  className={`px-3 py-2 rounded-lg text-sm font-medium no-underline flex items-center gap-1 ${isActive("/reports/new") ? "text-primary-700 bg-primary-50" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"}`}
                 >
                   <PlusCircle className="w-4 h-4" />
                   New Report
@@ -43,7 +48,7 @@ export default function Navbar() {
                 {user.role === "admin" && (
                   <Link
                     to="/dashboard"
-                    className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 no-underline flex items-center gap-1"
+                    className={`px-3 py-2 rounded-lg text-sm font-medium no-underline flex items-center gap-1 ${isActive("/dashboard") ? "text-primary-700 bg-primary-50" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"}`}
                   >
                     <LayoutDashboard className="w-4 h-4" />
                     Dashboard
