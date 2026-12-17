@@ -71,7 +71,17 @@ export default function ReportDetail() {
   }
 
   if (!report) {
-    return <div className="text-center py-20 text-gray-500">Report not found</div>
+    return (
+      <div className="text-center py-20">
+        <p className="text-gray-400 text-lg m-0">Report not found</p>
+        <button
+          onClick={() => navigate("/reports")}
+          className="mt-4 px-4 py-2 bg-primary-600 text-white rounded-lg text-sm cursor-pointer border-0 hover:bg-primary-700"
+        >
+          Back to reports
+        </button>
+      </div>
+    )
   }
 
   const isOwner = user?.id === report.reporter._id
