@@ -16,6 +16,7 @@ export default function Reports() {
   const [statusFilter, setStatusFilter] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("")
   const [buildingFilter, setBuildingFilter] = useState("")
+  const [priorityFilter, setPriorityFilter] = useState("")
   const [showFilters, setShowFilters] = useState(false)
 
   useEffect(() => {
@@ -34,13 +35,14 @@ export default function Reports() {
     if (statusFilter) params.status = statusFilter
     if (categoryFilter) params.category = categoryFilter
     if (buildingFilter) params.building = buildingFilter
+    if (priorityFilter) params.priority = priorityFilter
 
     api.get("/reports", { params }).then((res) => {
       setReports(res.data.reports)
       setTotalPages(res.data.pages)
       setLoading(false)
     })
-  }, [page, statusFilter, categoryFilter, buildingFilter])
+  }, [page, statusFilter, categoryFilter, buildingFilter, priorityFilter])
 
   const filtered = search
     ? reports.filter(
@@ -124,9 +126,21 @@ export default function Reports() {
             ))}
           </select>
 
-          {(statusFilter || categoryFilter || buildingFilter) && (
+          <select
+            value={priorityFilter}
+            onChange={(e) => { setPriorityFilter(e.target.value); setPage(1) }}
+            className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-primary-500 outline-none"
+          >
+            <option value="">All priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+
+          {(statusFilter || categoryFilter || buildingFilter || priorityFilter) && (
             <button
-              onClick={() => { setStatusFilter(""); setCategoryFilter(""); setBuildingFilter(""); setPage(1) }}
+              onClick={() => { setStatusFilter(""); setCategoryFilter(""); setBuildingFilter(""); setPriorityFilter(""); setPage(1) }}
               className="px-3 py-2 text-sm text-gray-500 hover:text-gray-700 cursor-pointer border-0 bg-transparent"
             >
               Clear filters
