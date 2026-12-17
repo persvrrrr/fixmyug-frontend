@@ -14,7 +14,7 @@ The web interface for FixMyUG, a campus facility reporting app for the Universit
 | ---- | ---------- | ---------------- |
 | Dennis Abinga | 22393937 | Auth pages, reports list, new report form, routing |
 | Winner Dadzie | 22373939 | Report detail page, comments UI |
-| Michael Gyebi | 22372114 | Dashboard, status/priority badges |
+| Micheal Gyebi | 22372114 | Dashboard, status/priority badges |
 | Bartah Mohammed Arimeyaw | 22400499 | Navbar, mobile responsive layout |
 | Peter Boame | 22363563 | Home landing page, protected routes |
 
